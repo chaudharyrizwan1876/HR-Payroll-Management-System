@@ -1,0 +1,261 @@
+<UserControl x:Class="PayrollManagementSystem.Desktop.Views.AttendancePatternView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F0F2F5">
+
+    <UserControl.Resources>
+        <Style x:Key="ActionBtn" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" CornerRadius="12"
+                Padding="20,16" Margin="0,0,0,16">
+            <Border.Effect>
+                <DropShadowEffect Color="#000" Opacity="0.04"
+                                  BlurRadius="8" ShadowDepth="1"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="📊 Attendance Pattern Analysis"
+                               FontSize="16" FontWeight="Bold" Foreground="#1A1A2E"/>
+                    <TextBlock Text="AI detects late arrivals, Mon-Fri skipping, consecutive absences and anomalous patterns"
+                               FontSize="12" Foreground="#8892A4" Margin="0,4,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" x:Name="BtnAnalyze"
+                        Style="{StaticResource ActionBtn}"
+                        Background="#1A1A2E" Foreground="White"
+                        Content="▶  Analyze Patterns"
+                        Click="BtnAnalyze_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Stat Cards -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="White" CornerRadius="12"
+                    Padding="20" Margin="0,0,12,0">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000" Opacity="0.04"
+                                      BlurRadius="8" ShadowDepth="1"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Critical" FontSize="12" Foreground="#8892A4"/>
+                    <TextBlock x:Name="TxtCritical" Text="0" FontSize="26"
+                               FontWeight="Bold" Foreground="#E53935" Margin="0,6,0,0"/>
+                    <TextBlock Text="Needs action" FontSize="11" Foreground="#8892A4"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="White" CornerRadius="12"
+                    Padding="20" Margin="0,0,12,0">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000" Opacity="0.04"
+                                      BlurRadius="8" ShadowDepth="1"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Warning" FontSize="12" Foreground="#8892A4"/>
+                    <TextBlock x:Name="TxtWarning" Text="0" FontSize="26"
+                               FontWeight="Bold" Foreground="#F59E0B" Margin="0,6,0,0"/>
+                    <TextBlock Text="Monitor closely" FontSize="11" Foreground="#8892A4"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Background="White" CornerRadius="12"
+                    Padding="20" Margin="0,0,12,0">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000" Opacity="0.04"
+                                      BlurRadius="8" ShadowDepth="1"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Normal" FontSize="12" Foreground="#8892A4"/>
+                    <TextBlock x:Name="TxtNormal" Text="0" FontSize="26"
+                               FontWeight="Bold" Foreground="#8892A4" Margin="0,6,0,0"/>
+                    <TextBlock Text="On track" FontSize="11" Foreground="#8892A4"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="3" Background="White" CornerRadius="12" Padding="20">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000" Opacity="0.04"
+                                      BlurRadius="8" ShadowDepth="1"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Excellent" FontSize="12" Foreground="#8892A4"/>
+                    <TextBlock x:Name="TxtExcellent" Text="0" FontSize="26"
+                               FontWeight="Bold" Foreground="#22C55E" Margin="0,6,0,0"/>
+                    <TextBlock Text="Star performers" FontSize="11" Foreground="#8892A4"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Results -->
+        <Border Grid.Row="2" Background="White" CornerRadius="12">
+            <Border.Effect>
+                <DropShadowEffect Color="#000" Opacity="0.04"
+                                  BlurRadius="8" ShadowDepth="1"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Padding="20,14"
+                        BorderBrush="#F0F2F5" BorderThickness="0,0,0,1">
+                    <TextBlock x:Name="TxtTitle"
+                               Text="Click 'Analyze Patterns' to detect attendance issues"
+                               FontSize="14" FontWeight="Bold" Foreground="#1A1A2E"/>
+                </Border>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="PatternList" Margin="20">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#F8FAFC" CornerRadius="10"
+                                        Padding="16" Margin="0,0,0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Avatar with status color -->
+                                        <Border Grid.Column="0" Width="42" Height="42"
+                                                CornerRadius="21" VerticalAlignment="Top"
+                                                Background="{Binding StatusColor}">
+                                            <TextBlock Text="{Binding Initial}"
+                                                       FontSize="14" FontWeight="Bold"
+                                                       Foreground="White"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"/>
+                                        </Border>
+
+                                        <!-- Details -->
+                                        <StackPanel Grid.Column="1" Margin="14,0">
+                                            <StackPanel Orientation="Horizontal"
+                                                        Margin="0,0,0,2">
+                                                <TextBlock Text="{Binding EmployeeName}"
+                                                           FontSize="14" FontWeight="SemiBold"
+                                                           Foreground="#1A1A2E" Margin="0,0,8,0"/>
+                                                <TextBlock Text="{Binding EmployeeCode}"
+                                                           FontSize="12" Foreground="#8892A4"/>
+                                            </StackPanel>
+
+                                            <TextBlock Text="{Binding Department}"
+                                                       FontSize="11" Foreground="#8892A4"
+                                                       Margin="0,0,0,8"/>
+
+                                            <!-- Stats Row -->
+                                            <StackPanel Orientation="Horizontal"
+                                                        Margin="0,0,0,8">
+                                                <Border Background="#F0F2F5" CornerRadius="6"
+                                                        Padding="8,4" Margin="0,0,8,0">
+                                                    <TextBlock FontSize="11" Foreground="#455A64">
+                                                        <Run Text="Attendance: "/>
+                                                        <Run Text="{Binding AttendanceRateText}"
+                                                             FontWeight="Bold"/>
+                                                    </TextBlock>
+                                                </Border>
+                                                <Border Background="#F0F2F5" CornerRadius="6"
+                                                        Padding="8,4" Margin="0,0,8,0">
+                                                    <TextBlock FontSize="11" Foreground="#455A64">
+                                                        <Run Text="Late: "/>
+                                                        <Run Text="{Binding LateRateText}"
+                                                             FontWeight="Bold"/>
+                                                    </TextBlock>
+                                                </Border>
+                                                <Border Background="#F0F2F5" CornerRadius="6"
+                                                        Padding="8,4">
+                                                    <TextBlock FontSize="11" Foreground="#455A64">
+                                                        <Run Text="Pattern: "/>
+                                                        <Run Text="{Binding MondayFridayPattern}"
+                                                             FontWeight="Bold"/>
+                                                    </TextBlock>
+                                                </Border>
+                                            </StackPanel>
+
+                                            <!-- Alerts -->
+                                            <ItemsControl ItemsSource="{Binding AlertsDisplay}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border CornerRadius="6" Padding="8,5"
+                                                                Margin="0,0,0,4"
+                                                                Background="{Binding AlertBg}">
+                                                            <TextBlock FontSize="11"
+                                                                       Foreground="{Binding AlertFg}"
+                                                                       TextWrapping="Wrap">
+                                                                <Run Text="{Binding AlertIcon}"/>
+                                                                <Run Text=" "/>
+                                                                <Run Text="{Binding AlertType}"
+                                                                     FontWeight="Bold"/>
+                                                                <Run Text=" — "/>
+                                                                <Run Text="{Binding Description}"/>
+                                                            </TextBlock>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+
+                                        <!-- Status Badge -->
+                                        <Border Grid.Column="2" CornerRadius="10"
+                                                Padding="12,6" VerticalAlignment="Top"
+                                                Background="{Binding StatusBadgeBg}">
+                                            <TextBlock Text="{Binding OverallStatus}"
+                                                       FontSize="12" FontWeight="Bold"
+                                                       Foreground="{Binding StatusColor}"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

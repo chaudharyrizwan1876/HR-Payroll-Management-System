@@ -1,0 +1,295 @@
+<UserControl x:Class="PayrollManagementSystem.Desktop.Views.AppraisalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:PayrollManagementSystem.Desktop.Views"
+             Background="#F0F2F5">
+
+    <UserControl.Resources>
+        <Style x:Key="ActionBtn" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DgRow" TargetType="DataGridRow">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F5F7FF"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#EEF0FF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <local:ScoreConverter x:Key="ScoreConverter"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <Border Grid.Row="0" Background="White" CornerRadius="12"
+                Padding="20,14" Margin="0,0,0,16">
+            <Border.Effect>
+                <DropShadowEffect Color="#000" Opacity="0.04"
+                                  BlurRadius="8" ShadowDepth="1"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="YEAR" FontSize="10" FontWeight="SemiBold"
+                               Foreground="#607D8B" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="CmbYear" Width="100" Height="36"
+                              FontSize="12" Cursor="Hand"
+                              SelectionChanged="Filter_Changed"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="QUARTER" FontSize="10" FontWeight="SemiBold"
+                               Foreground="#607D8B" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="CmbQuarter" Width="130" Height="36"
+                              FontSize="12" Cursor="Hand"
+                              SelectionChanged="Filter_Changed">
+                        <ComboBoxItem Content="All Quarters" IsSelected="True"/>
+                        <ComboBoxItem Content="Q1" Tag="Q1"/>
+                        <ComboBoxItem Content="Q2" Tag="Q2"/>
+                        <ComboBoxItem Content="Q3" Tag="Q3"/>
+                        <ComboBoxItem Content="Q4" Tag="Q4"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="4" Orientation="Horizontal"
+                            VerticalAlignment="Bottom">
+                    <Button Style="{StaticResource ActionBtn}"
+                            Background="#F0F2F5" Foreground="#1A1A2E"
+                            Content="↻  Refresh" Margin="0,0,8,0"
+                            Click="BtnRefresh_Click"/>
+                    <Button Style="{StaticResource ActionBtn}"
+                            Background="#1A1A2E" Foreground="White"
+                            Content="+ Add Review"
+                            Click="BtnAddReview_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Appraisal Table -->
+        <Border Grid.Row="1" Background="White" CornerRadius="12">
+            <Border.Effect>
+                <DropShadowEffect Color="#000" Opacity="0.04"
+                                  BlurRadius="8" ShadowDepth="1"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Padding="20,14"
+                        BorderBrush="#F0F2F5" BorderThickness="0,0,0,1">
+                    <TextBlock Text="Performance Appraisals"
+                               FontSize="15" FontWeight="Bold"
+                               Foreground="#1A1A2E"/>
+                </Border>
+
+                <DataGrid Grid.Row="1" x:Name="DgAppraisals"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#F0F2F5"
+                          HeadersVisibility="Column"
+                          BorderThickness="0"
+                          Background="White"
+                          RowBackground="White"
+                          AlternatingRowBackground="#FAFBFF"
+                          FontSize="13"
+                          CanUserResizeRows="False"
+                          CanUserReorderColumns="False"
+                          RowStyle="{StaticResource DgRow}">
+
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#F8FAFC"/>
+                            <Setter Property="Foreground" Value="#8892A4"/>
+                            <Setter Property="FontSize" Value="11"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Padding" Value="16,10"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                            <Setter Property="BorderBrush" Value="#F0F2F5"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="EMPLOYEE" Width="200">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal"
+                                                Margin="16,0" VerticalAlignment="Center">
+                                        <Border Width="32" Height="32" CornerRadius="16"
+                                                Background="#1A1A2E" Margin="0,0,10,0">
+                                            <TextBlock FontSize="12" FontWeight="Bold"
+                                                       Foreground="White"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       Text="{Binding Employee.FirstName[0]}"/>
+                                        </Border>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Employee.FullName}"
+                                                       FontSize="13" FontWeight="SemiBold"
+                                                       Foreground="#1A1A2E"/>
+                                            <TextBlock Text="{Binding Employee.Department.Name}"
+                                                       FontSize="11" Foreground="#8892A4"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="YEAR"
+                                            Binding="{Binding Year}" Width="70">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="16,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="Foreground" Value="#607D8B"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="QUARTER"
+                                            Binding="{Binding Quarter}" Width="80">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="16,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Foreground" Value="#1A1A2E"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="TECHNICAL"
+                                            Binding="{Binding TechnicalSkills}"
+                                            Width="90">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="16,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="Foreground" Value="#455A64"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="COMMUNICATION"
+                                            Binding="{Binding Communication}"
+                                            Width="110">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="16,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="Foreground" Value="#455A64"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="TEAMWORK"
+                                            Binding="{Binding Teamwork}" Width="90">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="16,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="Foreground" Value="#455A64"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTemplateColumn Header="OVERALL SCORE" Width="130">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Margin="16,0" VerticalAlignment="Center"
+                                            HorizontalAlignment="Left"
+                                            CornerRadius="12" Padding="10,4">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="#EAF3DE"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding OverallScore,
+                                                        Converter={StaticResource ScoreConverter}}"
+                                                                 Value="Low">
+                                                        <Setter Property="Background" Value="#FFE8E8"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding OverallScore,
+                                                        Converter={StaticResource ScoreConverter}}"
+                                                                 Value="Medium">
+                                                        <Setter Property="Background" Value="#FFF3CD"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding OverallScore,
+                                                   StringFormat={}{0:F1}}"
+                                                   FontSize="12" FontWeight="Bold"
+                                                   Foreground="#1A1A2E"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="REVIEWED BY"
+                                            Binding="{Binding ReviewedBy}" Width="*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="16,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="Foreground" Value="#8892A4"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <Border Grid.Row="2" Padding="20,10"
+                        BorderBrush="#F0F2F5" BorderThickness="0,1,0,0">
+                    <TextBlock x:Name="TxtFooter"
+                               FontSize="12" Foreground="#8892A4"/>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

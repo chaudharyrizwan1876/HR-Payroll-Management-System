@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Window x:Class="PayrollManagementSystem.Desktop.Dialogs.MarkAttendanceDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mark Attendance"
+        Height="580"
+        Width="700"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="White"
+        WindowStyle="ToolWindow">
+    <Window.Resources>
+        <Style x:Key="SaveBtn"
+               TargetType="Button">
+            <Setter Property="Height"
+                    Value="42" />
+            <Setter Property="FontSize"
+                    Value="13" />
+            <Setter Property="FontWeight"
+                    Value="Bold" />
+            <Setter Property="BorderThickness"
+                    Value="0" />
+            <Setter Property="Cursor"
+                    Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter TargetName="Bg"
+                                        Property="Opacity"
+                                        Value="0.85" />
+                            </Trigger>
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+                                <Setter TargetName="Bg"
+                                        Property="Opacity"
+                                        Value="0.7" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <!-- Header -->
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,20">
+            <TextBlock x:Name="TxtTitle"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="#1A1A2E" />
+            <TextBlock Text="Mark attendance status for all employees"
+                       FontSize="12"
+                       Foreground="#8892A4"
+                       Margin="0,4,0,0" />
+        </StackPanel>
+        <!-- Quick Mark All -->
+        <Border Grid.Row="1"
+                Background="#F8FAFC"
+                CornerRadius="8"
+                Padding="16,10"
+                Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Mark all as:"
+                           FontSize="12"
+                           Foreground="#607D8B"
+                           VerticalAlignment="Center"
+                           Margin="0,0,12,0" />
+                <Button Content="✓ Present"
+                        Height="30"
+                        Padding="12,0"
+                        Background="#EAF3DE"
+                        Foreground="#3B6D11"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        FontSize="12"
+                        Margin="0,0,8,0"
+                        Click="BtnMarkAllPresent_Click" />
+                <Button Content="✗ Absent"
+                        Height="30"
+                        Padding="12,0"
+                        Background="#FFE8E8"
+                        Foreground="#A32D2D"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        FontSize="12"
+                        Margin="0,0,8,0"
+                        Click="BtnMarkAllAbsent_Click" />
+                <Button Content="⬛ Half Day"
+                        Height="30"
+                        Padding="12,0"
+                        Background="#E8F4FD"
+                        Foreground="#1565C0"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        FontSize="12"
+                        Margin="0,0,8,0"
+                        Click="BtnMarkAllHalfDay_Click" />
+                <Button Content="🏖 On Leave"
+                        Height="30"
+                        Padding="12,0"
+                        Background="#FFF3CD"
+                        Foreground="#856404"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        FontSize="12"
+                        Margin="0,0,8,0"
+                        Click="BtnMarkAllLeave_Click" />
+                <Button Content="🎉 Holiday"
+                        Height="30"
+                        Padding="12,0"
+                        Background="#F3E8FF"
+                        Foreground="#6B21A8"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        FontSize="12"
+                        Click="BtnMarkAllHoliday_Click" />
+            </StackPanel>
+        </Border>
+        <!-- Employee List -->
+        <DataGrid Grid.Row="2"
+                  x:Name="DgMark"
+                  AutoGenerateColumns="False"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#F0F2F5"
+                  HeadersVisibility="Column"
+                  BorderThickness="1"
+                  BorderBrush="#F0F2F5"
+                  Background="White"
+                  RowBackground="White"
+                  AlternatingRowBackground="#FAFBFF"
+                  FontSize="13"
+                  CanUserResizeRows="False"
+                  CanUserReorderColumns="False"
+                  RowHeight="46">
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background"
+                            Value="#F8FAFC" />
+                    <Setter Property="Foreground"
+                            Value="#8892A4" />
+                    <Setter Property="FontSize"
+                            Value="11" />
+                    <Setter Property="FontWeight"
+                            Value="SemiBold" />
+                    <Setter Property="Padding"
+                            Value="12,10" />
+                    <Setter Property="Cursor"
+                            Value="Arrow" />
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="EMP CODE"
+                                    Binding="{Binding EmployeeCode}"
+                                    Width="100"
+                                    IsReadOnly="True">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Padding"
+                                    Value="12,0" />
+                            <Setter Property="VerticalAlignment"
+                                    Value="Center" />
+                            <Setter Property="FontWeight"
+                                    Value="SemiBold" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="NAME"
+                                    Binding="{Binding FullName}"
+                                    Width="*"
+                                    IsReadOnly="True">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Padding"
+                                    Value="12,0" />
+                            <Setter Property="VerticalAlignment"
+                                    Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridComboBoxColumn Header="STATUS"
+                                        Width="130"
+                                        SelectedItemBinding="{Binding SelectedStatus,
+&#xA;                                        UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridComboBoxColumn.ItemsSource>
+                        <x:Array Type="sys:String"
+                                 xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                            <sys:String>Present</sys:String>
+                            <sys:String>Absent</sys:String>
+                            <sys:String>HalfDay</sys:String>
+                            <sys:String>OnLeave</sys:String>
+                            <sys:String>Holiday</sys:String>
+                        </x:Array>
+                    </DataGridComboBoxColumn.ItemsSource>
+                </DataGridComboBoxColumn>
+                <DataGridTextColumn Header="CHECK IN"
+                                    Binding="{Binding CheckIn,
+&#xA;                                    UpdateSourceTrigger=PropertyChanged}"
+                                    Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Padding"
+                                    Value="12,0" />
+                            <Setter Property="VerticalAlignment"
+                                    Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="CHECK OUT"
+                                    Binding="{Binding CheckOut,
+&#xA;                                    UpdateSourceTrigger=PropertyChanged}"
+                                    Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Padding"
+                                    Value="12,0" />
+                            <Setter Property="VerticalAlignment"
+                                    Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <!-- Footer Buttons -->
+        <Grid Grid.Row="3"
+              Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0"
+                    Content="Cancel"
+                    Style="{StaticResource SaveBtn}"
+                    Background="#F0F2F5"
+                    Foreground="#1A1A2E"
+                    Click="BtnCancel_Click" />
+            <Button Grid.Column="2"
+                    Content="Save Attendance"
+                    Style="{StaticResource SaveBtn}"
+                    Background="#1A1A2E"
+                    Foreground="White"
+                    Click="BtnSave_Click" />
+        </Grid>
+    </Grid>
+</Window>

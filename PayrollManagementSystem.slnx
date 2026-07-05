@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PayrollManagementSystem.Data/PayrollManagementSystem.Data.csproj" />
+  <Project Path="PayrollManagementSystem.Desktop/PayrollManagementSystem.Desktop.csproj" />
+  <Project Path="PayrollManagementSystem.Models/PayrollManagementSystem.Models.csproj" />
+  <Project Path="PayrollManagementSystem.Services/PayrollManagementSystem.Services.csproj" />
+</Solution>
